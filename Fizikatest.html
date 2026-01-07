@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="uz" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>FizikaLab | Fizika Test Platformasi - 7-11 sinflar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --physics-primary: #3b82f6;
+            --physics-secondary: #1d4ed8;
+            --physics-accent: #ef4444;
+            --physics-success: #10b981;
+            --physics-warning: #f59e0b;
+            --physics-dark: #1e293b;
+            --physics-light: #f8fafc;
+            --gradient-physics: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            --gradient-energy: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+            --gradient-atom: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+            --shadow-soft: 0 10px 25px rgba(0, 0, 0, 0.05);
+            --shadow-medium: 0 15px 35px rgba(0, 0, 0, 0.1);
+            --shadow-hard: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            color: var(--physics-dark);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+        
+        /* Navigation */
+        .nav-physics {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-soft);
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid rgba(59, 130, 246, 0.1);
+        }
+        
+        .physics-logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: var(--gradient-physics);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .physics-logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+        
+        /* Hero Section */
+        .hero-physics {
+            background: var(--gradient-physics);
+            color: white;
+            padding: 150px 0 100px;
+            position: relative;
+            overflow: hidden;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+        }
+        
+        .hero-physics::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2MDAiIHZpZXdCb3g9IjAgMCAxMjAwIDYwMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAwIiBjeT0iMTAwIiByPSI1MCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjA1KSIvPgo8Y2lyY2xlIGN4PSI4MDAiIGN5PSIyMDAiIHI9IjMwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDUpIi8+CjxjaXJjbGUgY3g9IjQwMCIgY3k9IjMwMCIgcj0iNzAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz4KPC9zdmc+');
+            opacity: 0.1;
+        }
+        
+        .physics-badge {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 12px 25px;
+            border-radius: 50px;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        
+        /* Topics Section */
+        .topics-section {
+            padding: 100px 0;
+        }
+        
+        .topic-card {
+            background: white;
+            border-radius: 25px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 100%;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .topic-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-hard);
+        }
+        
+        .topic-icon {
+            width: 90px;
+            height: 90px;
+            background: var(--gradient-physics);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2.5rem;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .topic-card:hover .topic-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        /* Test Interface */
+        .test-section {
+            background: white;
+            padding: 100px 0;
+            border-radius: 40px 40px 0 0;
+            margin-top: 50px;
+        }
+        
+        .test-container {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: var(--shadow-hard);
+            border: 2px solid #e2e8f0;
+        }
+        
+        .question-box {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--physics-primary);
+        }
+        
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .formula-display {
+            background: #1e293b;
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.3rem;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .option-btn {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            text-align: left;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            padding-left: 60px;
+        }
+        
+        .option-btn::before {
+            content: 'A';
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 30px;
+            background: #f1f5f9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+        
+        .option-btn:nth-child(2)::before { content: 'B'; }
+        .option-btn:nth-child(3)::before { content: 'C'; }
+        .option-btn:nth-child(4)::before { content: 'D'; }
+        
+        .option-btn:hover {
+            background: #f1f5f9;
+            border-color: var(--physics-primary);
+        }
+        
+        .option-btn.selected {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: var(--physics-primary);
+            color: var(--physics-primary);
+        }
+        
+        .option-btn.correct {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--physics-success);
+            color: var(--physics-success);
+        }
+        
+        .option-btn.wrong {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: var(--physics-accent);
+            color: var(--physics-accent);
+        }
+        
+        /* Progress Bar */
+        .progress-container {
+            background: #e2e8f0;
+            height: 10px;
+            border-radius: 5px;
+            margin: 30px 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: var(--gradient-physics);
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        /* Formulas Library */
+        .formulas-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+        
+        .formula-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.3s ease;
+            height: 100%;
+            border-top: 5px solid var(--physics-primary);
+        }
+        
+        .formula-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hard);
+        }
+        
+        .formula-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--physics-primary);
+        }
+        
+        .formula-content {
+            font-size: 1.8rem;
+            font-weight: 600;
+            text-align: center;
+            margin: 20px 0;
+            color: var(--physics-dark);
+            font-family: 'Courier New', monospace;
+        }
+        
+        .formula-explanation {
+            font-size: 0.95rem;
+            color: #64748b;
+            line-height: 1.6;
+        }
+        
+        /* Simulations */
+        .simulations-section {
+            padding: 100px 0;
+        }
+        
+        .simulation-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: var(--shadow-medium);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .simulation-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hard);
+        }
+        
+        .simulation-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        /* Buttons */
+        .btn-physics {
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: var(--gradient-physics);
+            color: white;
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+        
+        .btn-energy {
+            background: var(--gradient-energy);
+            color: white;
+            box-shadow: 0 10px 20px rgba(245, 158, 11, 0.3);
+        }
+        
+        .btn-atom {
+            background: var(--gradient-atom);
+            color: white;
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+        }
+        
+        .btn-physics:hover {
+            transform: translateY(-5px);
+            color: white;
+        }
+        
+        /* Results Modal */
+        .results-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .results-content {
+            background: white;
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            animation: slideIn 0.5s ease;
+            position: relative;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+        
+        .score-ring {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+        
+        .score-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--physics-primary);
+        }
+        
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-physics {
+                padding: 120px 0 80px;
+                clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%);
+            }
+            
+            .topic-card {
+                padding: 30px 20px;
+            }
+            
+            .test-container {
+                padding: 20px;
+            }
+            
+            .results-content {
+                padding: 30px 20px;
+            }
+            
+            .display-3 {
+                font-size: 2.5rem;
+            }
+            
+            .display-5 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .physics-badge {
+                padding: 8px 16px;
+                font-size: 0.9rem;
+            }
+            
+            .topic-card, .formula-card {
+                padding: 25px 15px;
+            }
+            
+            .btn-physics {
+                padding: 14px 30px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg nav-physics">
+        <div class="container">
+            <a class="navbar-brand physics-logo" href="#">
+                <i class="fas fa-atom"></i> FizikaLab
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarPhysics">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarPhysics">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Bosh Sahifa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#topics">Mavzular</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#test">Test Ishlash</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#formulas">Formulalar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#simulations">Simulyatsiyalar</a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex gap-3">
+                    <a href="#test" class="btn btn-outline-primary">
+                        <i class="fas fa-play"></i> Testni Boshlash
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-physics" id="home">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="physics-badge">
+                        <i class="fas fa-flask"></i>
+                        7-11 sinflar uchun fizika testlari
+                    </div>
+                    
+                    <h1 class="display-3 fw-bold mb-4">
+                        Fizikani <span class="text-warning">Oson</span><br>
+                        <span class="text-warning">O'rganing</span>
+                    </h1>
+                    
+                    <p class="lead mb-5">
+                        Barcha mavzular bo'yicha interaktiv testlar, formulalar va fizik simulyatsiyalar.
+                        Fizika qonunlarini amaliy misollar bilan tushuning.
+                    </p>
+                    
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#test" class="btn btn-warning btn-lg">
+                            <i class="fas fa-play-circle me-2"></i> Testni Boshlash
+                        </a>
+                        <a href="#topics" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-book me-2"></i> Mavzular
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mt-5 mt-lg-0">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Physics" class="img-fluid rounded-4 shadow-hard">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Topics Section -->
+    <section class="topics-section" id="topics">
+        <div class="container">
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-8 text-center">
+                    <h2 class="display-5 fw-bold mb-3">Fizika <span class="text-primary">Mavzulari</span></h2>
+                    <p class="lead">Har bir mavzu bo'yicha testlar va materiallar</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="topic-card fade-in" onclick="selectTopic('mechanics')">
+                        <div class="topic-icon">
+                            <i class="fas fa-weight-hanging"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Mexanika</h4>
+                        <p class="text-muted mb-4">Harakat, kuch, energiya, impulslar</p>
+                        <span class="badge bg-primary">15 test</span>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="topic-card fade-in" onclick="selectTopic('thermodynamics')">
+                        <div class="topic-icon" style="background: var(--gradient-energy);">
+                            <i class="fas fa-temperature-high"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Termodinamika</h4>
+                        <p class="text-muted mb-4">Harorat, issiqlik, gaz qonunlari</p>
+                        <span class="badge bg-warning">12 test</span>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="topic-card fade-in" onclick="selectTopic('electricity')">
+                        <div class="topic-icon" style="background: var(--gradient-atom);">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Elektrodinamika</h4>
+                        <p class="text-muted mb-4">Tok, kuchlanish, magnit maydon</p>
+                        <span class="badge bg-success">18 test</span>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="topic-card fade-in" onclick="selectTopic('optics')">
+                        <div class="topic-icon" style="background: linear-gradient(135deg, #8b5cf6 0%, #d946ef 100%);">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Optika</h4>
+                        <p class="text-muted mb-4">Yorug'lik, linzalar, intererensiya</p>
+                        <span class="badge bg-purple">10 test</span>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="topic-card fade-in" onclick="selectTopic('atomic')">
+                        <div class="topic-icon" style="background: linear-gradient(135deg, #ef4444 0%, #f97316 100%);">
+                            <i class="fas fa-atom"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Atom fizikasi</h4>
+                        <p class="text-muted mb-4">Atom tuzilishi, yadro reaksiyalari</p>
+                        <span class="badge bg-danger">8 test</span>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="topic-card fade-in" onclick="selectTopic('waves')">
+                        <div class="topic-icon" style="background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);">
+                            <i class="fas fa-wave-square"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Tolqinlar</h4>
+                        <p class="text-muted mb-4">Mexanik va elektromagnit to'lqinlar</p>
+                        <span class="badge bg-info">9 test</span>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="topic-card fade-in" onclick="selectTopic('quantum')">
+                        <div class="topic-icon" style="background: linear-gradient(135deg, #84cc16 0%, #10b981 100%);">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Kvant fizikasi</h4>
+                        <p class="text-muted mb-4">Kvant mexanikasi, zarrachalar</p>
+                        <span class="badge bg-success">7 test</span>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="topic-card fade-in" onclick="selectTopic('astrophysics')">
+                        <div class="topic-icon" style="background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Astrofizika</h4>
+                        <p class="text-muted mb-4">Yulduzlar, galaktikalar, kosmologiya</p>
+                        <span class="badge bg-dark">6 test</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Test Section -->
+    <section class="test-section" id="test">
+        <div class="container">
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-10 text-center">
+                    <h2 class="display-5 fw-bold mb-3"><span class="text-primary">Fizika Testi</span></h2>
+                    <p class="lead" id="testTopicInfo">Mexanika - 10 ta savol</p>
+                    
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between mb-4">
+                        <span id="currentQuestion">Savol: 1/10</span>
+                        <span id="score">Natija: 0/0</span>
+                        <span id="timer">Vaqt: 10:00</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="test-container fade-in" id="testContainer">
+                        <div class="question-box">
+                            <div class="question-text" id="questionText">
+                                Avtomobil 20 m/s tezlik bilan harakatlanmoqda. Agar uning massasi 1500 kg bo'lsa, uning kinetik energiyasi qancha?
+                            </div>
+                            
+                            <div class="formula-display">
+                                Eₖ = ½ × m × v²
+                            </div>
+                            
+                            <div class="options" id="optionsContainer">
+                                <button class="option-btn" onclick="selectOption(0)">150,000 J</button>
+                                <button class="option-btn" onclick="selectOption(1)">300,000 J</button>
+                                <button class="option-btn" onclick="selectOption(2)">450,000 J</button>
+                                <button class="option-btn" onclick="selectOption(3)">600,000 J</button>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between">
+                            <button class="btn btn-outline-primary" onclick="previousQuestion()" id="prevBtn">
+                                <i class="fas fa-arrow-left me-2"></i> Oldingi
+                            </button>
+                            
+                            <button class="btn btn-primary" onclick="nextQuestion()" id="nextBtn">
+                                Keyingi <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="text-center mt-4">
+                            <button class="btn btn-success btn-lg" onclick="finishTest()" id="finishBtn">
+                                <i class="fas fa-flag-checkered me-2"></i> Testni Yakunlash
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulas Section -->
+    <section class="formulas-section" id="formulas">
+        <div class="container">
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-8 text-center">
+                    <h2 class="display-5 fw-bold mb-3">Fizik <span class="text-primary">Formulalar</span></h2>
+                    <p class="lead">Eng muhim fizik formulalar</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="formula-card fade-in">
+                        <h4 class="formula-title">Nyutonning II qonuni</h4>
+                        <div class="formula-content">F = m × a</div>
+                        <div class="formula-explanation">
+                            Kuch (F) massaning (m) tezlanishga (a) ko'paytmasiga teng. Birlik: N (nyuton).
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="formula-card fade-in">
+                        <h4 class="formula-title">Kinetik energiya</h4>
+                        <div class="formula-content">Eₖ = ½ × m × v²</div>
+                        <div class="formula-explanation">
+                            Harakatdagi jismning energiyasi. Massa (m) va tezlik kvadratining (v²) yarmi ko'paytmasi.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="formula-card fade-in">
+                        <h4 class="formula-title">Potensial energiya</h4>
+                        <div class="formula-content">Eₚ = m × g × h</div>
+                        <div class="formula-explanation">
+                            Balandlikdagi jismning energiyasi. Massa (m), tortishish tezlanishi (g) va balandlik (h) ko'paytmasi.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="formula-card fade-in">
+                        <h4 class="formula-title">Om qonuni</h4>
+                        <div class="formula-content">I = U ÷ R</div>
+                        <div class="formula-explanation">
+                            Elektr zanjirida tok kuchi (I) kuchlanishning (U) qarshilikka (R) nisbatiga teng.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="formula-card fade-in">
+                        <h4 class="formula-title">Issiqlik miqdori</h4>
+                        <div class="formula-content">Q = c × m × ΔT</div>
+                        <div class="formula-explanation">
+                            Jismni isitish uchun kerak bo'ladigan issiqlik miqdori. Maxsus issiqlik sig'imi (c), massa (m) va harorat o'zgarishi (ΔT) ko'paytmasi.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="formula-card fade-in">
+                        <h4 class="formula-title">Lens formulasi</h4>
+                        <div class="formula-content">1/f = 1/d + 1/d'</div>
+                        <div class="formula-explanation">
+                            Linzaning fokus masofasi (f), predmet masofasi (d) va tasvir masofasi (d') o'rtasidagi bog'lanish.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simulations Section -->
+    <section class="simulations-section" id="simulations">
+        <div class="container">
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-8 text-center">
+                    <h2 class="display-5 fw-bold mb-3">Fizik <span class="text-primary">Simulyatsiyalar</span></h2>
+                    <p class="lead">Interaktiv fizik hodisalar simulyatsiyalari</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="simulation-card fade-in">
+                        <div class="simulation-img d-flex align-items-center justify-content-center">
+                            <i class="fas fa-weight-hanging fa-4x text-white"></i>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="fw-bold mb-3">Maysaning harakati</h4>
+                            <p class="text-muted mb-3">Burchak ostida otilgan jismning trayektoriyasi va parametrlari</p>
+                            <button class="btn btn-primary w-100" onclick="startSimulation('projectile')">
+                                <i class="fas fa-play me-2"></i> Simulyatsiyani Boshlash
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="simulation-card fade-in">
+                        <div class="simulation-img d-flex align-items-center justify-content-center">
+                            <i class="fas fa-bolt fa-4x text-white"></i>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="fw-bold mb-3">Elektr zanjiri</h4>
+                            <p class="text-muted mb-3">Tok, kuchlanish va qarshilik o'rtasidagi bog'lanish</p>
+                            <button class="btn btn-primary w-100" onclick="startSimulation('circuit')">
+                                <i class="fas fa-play me-2"></i> Simulyatsiyani Boshlash
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="simulation-card fade-in">
+                        <div class="simulation-img d-flex align-items-center justify-content-center">
+                            <i class="fas fa-atom fa-4x text-white"></i>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="fw-bold mb-3">Atom modeli</h4>
+                            <p class="text-muted mb-3">Elektronlarning yadro atrofida aylanishi</p>
+                            <button class="btn btn-primary w-100" onclick="startSimulation('atom')">
+                                <i class="fas fa-play me-2"></i> Simulyatsiyani Boshlash
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Modal -->
+    <div class="results-modal" id="resultsModal">
+        <div class="results-content">
+            <button class="btn-close position-absolute top-0 end-0 m-4" onclick="closeResults()"></button>
+            
+            <h2 class="mb-4">Test Natijalari</h2>
+            <div class="score-circle">
+                <svg class="score-ring" viewBox="0 0 100 100">
+                    <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#3b82f6" />
+                            <stop offset="100%" stop-color="#8b5cf6" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="#e2e8f0" stroke-width="10"/>
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="url(#gradient)" stroke-width="10" 
+                            stroke-linecap="round" transform="rotate(-90 50 50)" stroke-dasharray="283" id="scoreCircle"/>
+                </svg>
+                <div class="score-text" id="finalScore">0%</div>
+            </div>
+            
+            <div class="mb-4">
+                <h4 id="resultMessage">Yaxshi natija!</h4>
+                <p class="text-muted" id="resultDetails">To'g'ri javoblar: 0/10</p>
+                <p class="text-muted" id="timeSpent">Sarflangan vaqt: 0 daqiqa</p>
+            </div>
+            
+            <div class="d-flex justify-content-center gap-3">
+                <button class="btn btn-outline-primary" onclick="closeResults()">
+                    Yopish
+                </button>
+                <button class="btn btn-primary" onclick="restartTest()">
+                    <i class="fas fa-redo me-2"></i> Qayta Boshlash
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-master">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5">
+                    <a class="physics-logo mb-3 d-inline-block" href="#home">FizikaLab</a>
+                    <p class="mb-4">7-11 sinflar uchun interaktiv fizika testlari, formulalar va simulyatsiyalar platformasi.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-4 mb-5">
+                    <h6 class="text-white mb-4">Sahifalar</h6>
+                    <a href="#home" class="d-block mb-2">Bosh Sahifa</a>
+                    <a href="#topics" class="d-block mb-2">Mavzular</a>
+                    <a href="#test" class="d-block mb-2">Test</a>
+                    <a href="#formulas" class="d-block mb-2">Formulalar</a>
+                </div>
+                
+                <div class="col-lg-3 col-md-4 mb-5">
+                    <h6 class="text-white mb-4">Fizika Bo'limlari</h6>
+                    <a href="#test" class="d-block mb-2">Mexanika</a>
+                    <a href="#test" class="d-block mb-2">Termodinamika</a>
+                    <a href="#test" class="d-block mb-2">Elektrodinamika</a>
+                    <a href="#test" class="d-block mb-2">Optika</a>
+                </div>
+                
+                <div class="col-lg-3 col-md-4 mb-5">
+                    <h6 class="text-white mb-4">Aloqa</h6>
+                    <p class="mb-2">
+                        <i class="fas fa-envelope me-2"></i>
+                        info@fizikalab.uz
+                    </p>
+                    <p class="mb-2">
+                        <i class="fas fa-phone me-2"></i>
+                        +998 90 123 45 67
+                    </p>
+                    <p class="mb-0">
+                        <i class="fas fa-map-marker-alt me-2"></i>
+                        Toshkent shahri
+                    </p>
+                </div>
+            </div>
+            
+            <hr class="bg-light my-5">
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2026 FizikaLab. Barcha huquqlar himoyalangan.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-light text-decoration-none me-3">Maxfiylik</a>
+                    <a href="#" class="text-light text-decoration-none">Foydalanish shartlari</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Test data
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedTopic = 'mechanics';
+        let userAnswers = [];
+        let testQuestions = [
+            {
+                question: "Avtomobil 20 m/s tezlik bilan harakatlanmoqda. Agar uning massasi 1500 kg bo'lsa, uning kinetik energiyasi qancha?",
+                formula: "Eₖ = ½ × m × v²",
+                options: ["150,000 J", "300,000 J", "450,000 J", "600,000 J"],
+                correct: 1,
+                explanation: "Kinetik energiya formulasi: Eₖ = ½ × m × v² = ½ × 1500 × (20)² = ½ × 1500 × 400 = 300,000 J"
+            },
+            {
+                question: "Yerning markazidan 6400 km balandlikda tortishish kuchi qanday o'zgaradi? (Yer radiusi 6400 km)",
+                formula: "F = G × (m₁ × m₂) / r²",
+                options: ["4 marta kamayadi", "2 marta kamayadi", "O'zgarmaydi", "4 marta ortadi"],
+                correct: 0,
+                explanation: "Tortishish kuchi masofaning kvadratiga teskari proporsional. R 2 marta ortganda, kuch 4 marta kamayadi."
+            },
+            {
+                question: "Suvning qaynash harorati qanchaga teng?",
+                formula: "T = 100°C (norm sharoitda)",
+                options: ["0°C", "50°C", "100°C", "212°C"],
+                correct: 2,
+                explanation: "Normal atmosfera bosimida (101.3 kPa) suv 100°C haroratda qaynaydi."
+            },
+            {
+                question: "Om qonuniga ko'ra, agar kuchlanish 2 marta oshsa va qarshilik o'zgarmasa, tok kuchi qanday o'zgaradi?",
+                formula: "I = U / R",
+                options: ["2 marta kamayadi", "O'zgarmaydi", "2 marta ortadi", "4 marta ortadi"],
+                correct: 2,
+                explanation: "Om qonuni: I = U/R. U 2 marta ortganda, I ham 2 marta ortadi."
+            },
+            {
+                question: "2 kg massali jismga 10 N kuch ta'sir etganda hosil bo'ladigan tezlanish qancha?",
+                formula: "a = F / m",
+                options: ["0.2 m/s²", "2 m/s²", "5 m/s²", "20 m/s²"],
+                correct: 2,
+                explanation: "Nyutonning II qonuni: a = F/m = 10 N / 2 kg = 5 m/s²"
+            }
+        ];
+
+        // Initialize test
+        function initializeTest() {
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = new Array(testQuestions.length).fill(null);
+            updateProgressBar();
+            updateQuestionDisplay();
+            updateScoreDisplay();
+            updateTimer();
+        }
+
+        // Update progress bar
+        function updateProgressBar() {
+            const progress = ((currentQuestion + 1) / testQuestions.length) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+        }
+
+        // Update question display
+        function updateQuestionDisplay() {
+            const question = testQuestions[currentQuestion];
+            document.getElementById('questionText').textContent = question.question;
+            document.getElementById('currentQuestion').textContent = `Savol: ${currentQuestion + 1}/${testQuestions.length}`;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'option-btn';
+                if (userAnswers[currentQuestion] === index) {
+                    button.classList.add('selected');
+                }
+                button.textContent = option;
+                button.onclick = () => selectOption(index);
+                button.innerHTML = `<span class="option-letter">${String.fromCharCode(65 + index)}</span> ${option}`;
+                optionsContainer.appendChild(button);
+            });
+            
+            updateProgressBar();
+        }
+
+        // Select option
+        function selectOption(optionIndex) {
+            // Remove selected class from all options
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked option
+            event.target.classList.add('selected');
+            
+            // Save user answer
+            userAnswers[currentQuestion] = optionIndex;
+            
+            // Check if answer is correct
+            const isCorrect = optionIndex === testQuestions[currentQuestion].correct;
+            if (isCorrect && !testQuestions[currentQuestion].answered) {
+                score++;
+                testQuestions[currentQuestion].answered = true;
+                updateScoreDisplay();
+            }
+        }
+
+        // Update score display
+        function updateScoreDisplay() {
+            document.getElementById('score').textContent = `Natija: ${score}/${testQuestions.length}`;
+        }
+
+        // Next question
+        function nextQuestion() {
+            if (currentQuestion < testQuestions.length - 1) {
+                currentQuestion++;
+                updateQuestionDisplay();
+                updateButtonStates();
+            }
+        }
+
+        // Previous question
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                updateQuestionDisplay();
+                updateButtonStates();
+            }
+        }
+
+        // Update button states
+        function updateButtonStates() {
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            document.getElementById('nextBtn').disabled = currentQuestion === testQuestions.length - 1;
+        }
+
+        // Timer
+        function updateTimer() {
+            let minutes = 10;
+            let seconds = 0;
+            
+            const timerInterval = setInterval(() => {
+                if (seconds === 0) {
+                    if (minutes === 0) {
+                        clearInterval(timerInterval);
+                        finishTest();
+                        return;
+                    }
+                    minutes--;
+                    seconds = 59;
+                } else {
+                    seconds--;
+                }
+                
+                document.getElementById('timer').textContent = 
+                    `Vaqt: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        // Finish test
+        function finishTest() {
+            // Calculate final score
+            const correctAnswers = userAnswers.reduce((count, answer, index) => {
+                return count + (answer === testQuestions[index].correct ? 1 : 0);
+            }, 0);
+            
+            const percentage = Math.round((correctAnswers / testQuestions.length) * 100);
+            
+            // Update results modal
+            document.getElementById('finalScore').textContent = `${percentage}%`;
+            document.getElementById('resultDetails').textContent = 
+                `To'g'ri javoblar: ${correctAnswers}/${testQuestions.length}`;
+            
+            // Set result message based on score
+            let message = '';
+            if (percentage >= 90) message = "A'lo natija!";
+            else if (percentage >= 70) message = "Yaxshi natija!";
+            else if (percentage >= 50) message = "Qoniqarli natija";
+            else message = "Qayta urinib ko'ring";
+            
+            document.getElementById('resultMessage').textContent = message;
+            
+            // Animate score circle
+            const circle = document.getElementById('scoreCircle');
+            const circumference = 283; // 2 * π * 45
+            const offset = circumference - (percentage / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+            
+            // Show modal
+            document.getElementById('resultsModal').style.display = 'flex';
+        }
+
+        // Close results
+        function closeResults() {
+            document.getElementById('resultsModal').style.display = 'none';
+        }
+
+        // Restart test
+        function restartTest() {
+            closeResults();
+            initializeTest();
+        }
+
+        // Select topic
+        function selectTopic(topic) {
+            selectedTopic = topic;
+            const topicNames = {
+                'mechanics': 'Mexanika',
+                'thermodynamics': 'Termodinamika',
+                'electricity': 'Elektrodinamika',
+                'optics': 'Optika',
+                'atomic': 'Atom fizikasi',
+                'waves': 'Tolqinlar',
+                'quantum': 'Kvant fizikasi',
+                'astrophysics': 'Astrofizika'
+            };
+            document.getElementById('testTopicInfo').textContent = 
+                `${topicNames[topic]} - ${testQuestions.length} ta savol`;
+            
+            // Scroll to test section
+            document.getElementById('test').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Start simulation
+        function startSimulation(simType) {
+            alert(`"${simType}" simulyatsiyasi ishga tushirilmoqda...\n\nBu demo versiyada faqat animatsiya namoyish etiladi.`);
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeTest();
+            
+            // Add animation to elements on scroll
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
